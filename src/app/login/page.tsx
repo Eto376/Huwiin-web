@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { useLanguageContext } from '../languageContext';
@@ -15,24 +15,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [showpassword, setShowpassword] = useState(false);
 
-  const [positions, setPositions] = useState<{top:number,left:number}[]>([]);
-
-  const floatingWords = [
-    "Welcome","Security","Dream","Login","Future","Connect",
-    "Explore","Create","Vision","Innovation","Power","Speed",
-    "Access","Digital","Trust","Code","Neon","Bright","Flow",
-    "Glow","Cyber","Data","Smart","Light","Energy","Wave",
-    "Next","World","Mind","Space","Infinity","Beyond"
-  ];
-
-
-  useEffect(() => {
-    const newPositions = floatingWords.map(() => ({
-      top: Math.random() * 90,
-      left: Math.random() * 130
-    }));
-    setPositions(newPositions);
-  }, [floatingWords]);
+  const isDark = theme === 'dark';
 
   const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,88 +26,55 @@ export default function Login() {
     router.push("/dashboard");
   }
 
+  const inputClass = `w-full p-4 rounded-xl outline-none focus:ring-2 transition-all ${isDark ? 'bg-gray-800/70 text-white placeholder-gray-500 border-gray-700 focus:ring-purple-500' : 'bg-white/80 text-gray-900 placeholder-gray-400 border-gray-300 focus:ring-purple-400'} border`;
+  const passwordWrapperClass = `p-4 rounded-xl flex items-center focus-within:ring-2 transition-all ${isDark ? 'bg-gray-800/70 border-gray-700 focus-within:ring-purple-500' : 'bg-white/80 border-gray-300 focus-within:ring-purple-400'} border`;
+
   return (
-    <div className={`relative flex flex-col items-center justify-center min-h-screen overflow-hidden transition-colors duration-300 ${
-      theme === 'dark' ? 'bg-gray-900' : 'bg-white'
-    }`}>
-     
-      <motion.div
-        className="absolute inset-0 -z-20 bg-gradient-to-r from-purple-700 via-pink-500 to-blue-500"
-        animate={{ backgroundPosition: ["0% 50%","100% 50%","0% 50%"] }}
-        transition={{ duration:10, ease:"linear", repeat: Infinity }}
-        style={{backgroundSize:"200% 200%"}}
-      />
+    <div className={`relative flex items-center justify-center min-h-screen overflow-hidden transition-colors duration-500 ${isDark ? 'bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900' : 'bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50'}`}>
+      <motion.div className="absolute inset-0 -z-20 opacity-60" style={{ background: isDark ? 'radial-gradient(circle at 20% 50%, rgba(120, 40, 200, 0.3), transparent 50%), radial-gradient(circle at 80% 50%, rgba(200, 40, 120, 0.3), transparent 50%)' : 'radial-gradient(circle at 20% 50%, rgba(147, 51, 234, 0.15), transparent 50%), radial-gradient(circle at 80% 50%, rgba(236, 72, 153, 0.15), transparent 50%)' }} animate={{ scale: [1, 1.1, 1], opacity: [0.6, 0.8, 0.6] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} />
 
-     
-      {positions.map((pos,i) => (
-        <motion.span
-          key={i}
-          className="absolute text-5xl md:text-6xl font-extrabold select-none pointer-events-none whitespace-nowrap"
-          style={{
-            top: `${pos.top}%`,
-            left: i%2===0 ? "-30%" : "130%",
-            background: "linear-gradient(90deg,#00fff0,#ff00e6,#00c3ff)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor:"transparent",
-            filter:"drop-shadow(0 0 6px rgba(255,255,255,0.9))",
-            opacity:0.9
-          }}
-          animate={{
-            x: i%2===0 ? ["-30vw","130vw"] : ["130vw","-30vw"],
-            y: [0,-30,30,0]
-          }}
-          transition={{
-            duration:6 + Math.random()*4,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: i*0.2
-          }}
-        >
-          {floatingWords[i]}
-        </motion.span>
-      ))}
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className={`relative backdrop-blur-2xl border-2 shadow-2xl p-10 rounded-3xl w-full max-w-md z-10 ${isDark ? 'bg-gray-900/60 border-purple-500/30' : 'bg-white/70 border-purple-200/50'}`}>
+        <div className={`absolute -inset-1 rounded-3xl blur-xl -z-10 bg-gradient-to-r ${isDark ? 'from-purple-600/20 via-pink-600/20 to-blue-600/20' : 'from-purple-300/30 via-pink-300/30 to-blue-300/30'}`} />
+        
+        <div className="text-center mb-8">
+          <motion.h1 initial={{ scale: 0.9 }} animate={{ scale: 1 }} transition={{ duration: 0.5 }} className={`text-5xl font-extrabold mb-2 bg-clip-text text-transparent bg-gradient-to-r ${isDark ? 'from-purple-400 via-pink-400 to-blue-400' : 'from-purple-600 via-pink-600 to-blue-600'}`}>
+            {isEnglish ? 'Welcome Back' : 'Тавтай морил'}
+          </motion.h1>
+          <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            {isEnglish ? 'Sign in to continue your journey' : 'Үргэлжлүүлэхийн тулд нэвтрэнэ үү'}
+          </p>
+        </div>
 
-      <div className={`relative backdrop-blur-xl border shadow-2xl p-8 rounded-3xl w-full max-w-sm z-10 ${
-        theme === 'dark' 
-          ? 'bg-gray-800/40 border-gray-600/30 text-white' 
-          : 'bg-white/20 border-white/30 text-black'
-      }`}>
-        <h1 className="text-4xl font-bold mb-6 text-center drop-shadow-lg">{isEnglish ? 'Welcome' : 'Тавтай морил'}</h1>
-        {error && <p className="text-red-400 text-sm mb-3 text-center">{error}</p>}
+        {error && <motion.p initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="text-red-500 text-sm mb-4 text-center bg-red-100/20 p-3 rounded-lg border border-red-500/30">{error}</motion.p>}
 
-        <form onSubmit={handleLogin} className="flex flex-col space-y-5">
-          <input type="email" placeholder={isEnglish ? 'Email' : 'Имэйл'} value={email} onChange={e=>setEmail(e.target.value)}
-            className={`p-3 rounded-xl outline-none focus:ring-1 transition-all ${
-              theme === 'dark'
-                ? 'bg-gray-700/50 text-white placeholder-gray-400 border border-gray-600 focus:ring-purple-400'
-                : 'bg-white/30 text-black placeholder-black border border-black focus:ring-black'
-            }`} required />
-
-          <div className={`p-3 rounded-xl flex justify-between items-center focus-within:ring-1 transition-all ${
-            theme === 'dark'
-              ? 'bg-gray-700/50 border border-gray-600 focus-within:ring-purple-400'
-              : 'bg-white/20 border border-black focus-within:ring-black'
-          }`}>
-            <input type={showpassword ? "text":"password"} placeholder={isEnglish ? 'Password' : 'Нууц үг'} value={password} onChange={e=>setPassword(e.target.value)}
-              className={`flex-grow outline-none bg-transparent ${
-                theme === 'dark' ? 'text-white placeholder-gray-400' : 'text-black placeholder-black'
-              }`} required />
-            <button type="button" onClick={()=>setShowpassword(!showpassword)} className={`text-sm transition ${
-              theme === 'dark' ? 'text-gray-300 hover:text-white' : 'text-black hover:text-gray-600'
-            }`}>{showpassword ? (isEnglish ? "Hide" : "Нуух") : (isEnglish ? "Show" : "Харах")}</button>
+        <form onSubmit={handleLogin} className="space-y-5">
+          <div className="space-y-2">
+            <label className={`text-sm font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>{isEnglish ? 'Email Address' : 'Имэйл хаяг'}</label>
+            <input type="email" placeholder={isEnglish ? 'you@example.com' : 'таны@имэйл.мн'} value={email} onChange={e=>setEmail(e.target.value)} className={inputClass} required />
           </div>
 
-          <button type="submit" className="bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold p-3 rounded-xl shadow-lg hover:shadow-2xl transition-all">{isEnglish ? 'Login' : 'Нэвтрэх'}</button>
+          <div className="space-y-2">
+            <label className={`text-sm font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>{isEnglish ? 'Password' : 'Нууц үг'}</label>
+            <div className={passwordWrapperClass}>
+              <input type={showpassword ? "text":"password"} placeholder="••••••••" value={password} onChange={e=>setPassword(e.target.value)} className={`flex-grow outline-none bg-transparent ${isDark ? 'text-white placeholder-gray-500' : 'text-gray-900 placeholder-gray-400'}`} required />
+              <button type="button" onClick={()=>setShowpassword(!showpassword)} className={`text-xs font-medium px-3 py-1 rounded-lg transition ${isDark ? 'text-purple-400 hover:bg-purple-500/20' : 'text-purple-600 hover:bg-purple-100'}`}>
+                {showpassword ? (isEnglish ? "Hide" : "Нуух") : (isEnglish ? "Show" : "Харах")}
+              </button>
+            </div>
+          </div>
+
+          <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" className={`w-full mt-6 p-4 rounded-xl font-bold text-white shadow-lg hover:shadow-2xl transition-all bg-gradient-to-r ${isDark ? 'from-purple-600 via-pink-600 to-blue-600 hover:shadow-purple-500/50' : 'from-purple-500 via-pink-500 to-blue-500 hover:shadow-purple-400/50'}`}>
+            {isEnglish ? 'Sign In' : 'Нэвтрэх'}
+          </motion.button>
         </form>
 
-        <p className={`text-center text-sm mt-5 ${
-          theme === 'dark' ? 'text-gray-300' : 'text-black'
-        }`}>
-          {isEnglish ? "Don't have an account?" : "Бүртгэлгүй байна уу?"} <a href="/signUp" className={`font-medium hover:underline ${
-            theme === 'dark' ? 'text-blue-400' : 'text-blue-500'
-          }`}>{isEnglish ? 'Sign Up' : 'Бүртгүүлэх'}</a>
+        <p className={`mt-6 text-center text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+          {isEnglish ? "Don't have an account?" : "Бүртгэлгүй байна уу?"}{' '}
+          <a href="/signUp" className={`font-bold transition ${isDark ? 'text-purple-400 hover:text-purple-300' : 'text-purple-600 hover:text-purple-700'}`}>
+            {isEnglish ? 'Sign Up' : 'Бүртгүүлэх'}
+          </a>
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 }

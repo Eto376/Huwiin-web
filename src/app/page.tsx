@@ -95,30 +95,26 @@ export default function ReadingHomepage() {
   const router = useRouter();
   const { isEnglish } = useLanguageContext();
   const { theme } = useThemeContext();
-  const [currentSlide, setCurrentSlide] = useState<number>(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [readingProgress, setReadingProgress] = useState<{ [key: number]: number }>({});
-  const [quoteVisible, setQuoteVisible] = useState<boolean>(false);
+  const [quoteVisible, setQuoteVisible] = useState(false);
+  const isDark = theme === 'dark';
 
-  // Transform bilingual data based on language selection
-  const books: Book[] = booksData.map(book => ({
-    id: book.id,
-    title: isEnglish ? book.titleEn : book.titleMn,
-    author: isEnglish ? book.authorEn : book.authorMn,
-    description: isEnglish ? book.descriptionEn : book.descriptionMn,
-    genre: isEnglish ? book.genreEn : book.genreMn,
-    cover: book.cover,
-    pages: book.pages,
-    reading: book.reading
+  const books: Book[] = booksData.map(b => ({
+    id: b.id,
+    title: isEnglish ? b.titleEn : b.titleMn,
+    author: isEnglish ? b.authorEn : b.authorMn,
+    description: isEnglish ? b.descriptionEn : b.descriptionMn,
+    genre: isEnglish ? b.genreEn : b.genreMn,
+    cover: b.cover,
+    pages: b.pages,
+    reading: b.reading
   }));
 
   useEffect(() => {
     const timer = setTimeout(() => setQuoteVisible(true), 500);
     const initialProgress: { [key: number]: number } = {};
-    booksData.forEach(book => {
-      if (book.reading) {
-        initialProgress[book.id] = Math.floor(Math.random() * 40) + 20;
-      }
-    });
+    booksData.forEach(b => b.reading && (initialProgress[b.id] = Math.floor(Math.random() * 40) + 20));
     setReadingProgress(initialProgress);
     return () => clearTimeout(timer);
   }, []);
@@ -128,18 +124,14 @@ export default function ReadingHomepage() {
   const goToSlide = (index: number) => setCurrentSlide(index);
 
   return (
-    <div className={`min-h-screen mt-[5vh] flex flex-col items-center justify-center p-4 md:p-8 transition-colors duration-300 ${
-      theme === 'dark' 
-        ? 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900' 
-        : 'bg-gradient-to-br from-amber-50 via-orange-50 to-rose-100'
-    }`}>
+    <div className={`min-h-screen mt-[5vh] flex flex-col items-center justify-center p-4 md:p-8 transition-colors duration-300 ${isDark ? 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900' : 'bg-gradient-to-br from-amber-50 via-orange-50 to-rose-100'}`}>
       
     
 
      
       <div className="w-full h-screen  relative overflow-hidden rounded-3xl shadow-2xl">
         <div className="flex transition-transform duration-500" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
-          {books.map((book: Book) => (
+          {books.map((book) => (
             <div key={book.id} className="flex-shrink-0 w-full relative h-[550px] md:h-screen">
               <img src={book.cover} alt={book.title} className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/40" />
@@ -206,8 +198,8 @@ export default function ReadingHomepage() {
 
         
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3 z-10">
-          {books.map((_, index: number) => (
-            <button key={index} onClick={() => goToSlide(index)} className={`transition-all duration-300 rounded-full ${index === currentSlide ? 'w-12 h-3 bg-white' : 'w-3 h-3 bg-white/50 hover:bg-white/75'}`} />
+          {books.map((_, i) => (
+            <button key={i} onClick={() => goToSlide(i)} className={`transition-all duration-300 rounded-full ${i === currentSlide ? 'w-12 h-3 bg-white' : 'w-3 h-3 bg-white/50 hover:bg-white/75'}`} />
           ))}
         </div>
       </div>

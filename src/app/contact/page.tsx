@@ -11,15 +11,43 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [instagram, setInstagram] = useState('');
+  const [facebook, setFacebook] = useState('');
   const [message, setMessage] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Create email body with all form data
+    const emailBody = `
+Name: ${name}
+Email: ${email}
+Phone: ${phone || 'Not provided'}
+Instagram: ${instagram || 'Not provided'}
+Facebook: ${facebook || 'Not provided'}
+
+Message:
+${message}
+    `.trim();
+    
+    // Create mailto link
+    const mailtoLink = `mailto:togoldortoogii376@gmail.com?subject=Contact Form Message from ${name}&body=${encodeURIComponent(emailBody)}`;
+    
+    // Open email client
+    window.location.href = mailtoLink;
+    
+    // Show success message and clear form
     setSubmitted(true);
-    setName('');
-    setEmail('');
-    setMessage('');
+    setTimeout(() => {
+      setName('');
+      setEmail('');
+      setPhone('');
+      setInstagram('');
+      setFacebook('');
+      setMessage('');
+      setSubmitted(false);
+    }, 3000);
   };
 
   return (
@@ -58,6 +86,27 @@ export default function ContactPage() {
           onChange={(e) => setEmail(e.target.value)}
           className="px-4 py-2 rounded-lg border border-black/30 dark:border-gray-400/30 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-400 dark:focus:ring-yellow-400 transition"
           required
+        />
+        <input
+          type="tel"
+          placeholder={isEnglish ? 'Phone Number' : 'Утасны дугаар'}
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          className="px-4 py-2 rounded-lg border border-black/30 dark:border-gray-400/30 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-400 dark:focus:ring-yellow-400 transition"
+        />
+        <input
+          type="text"
+          placeholder={isEnglish ? 'Instagram (@username)' : 'Instagram (@хэрэглэгч)'}
+          value={instagram}
+          onChange={(e) => setInstagram(e.target.value)}
+          className="px-4 py-2 rounded-lg border border-black/30 dark:border-gray-400/30 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-400 dark:focus:ring-yellow-400 transition"
+        />
+        <input
+          type="text"
+          placeholder={isEnglish ? 'Facebook (profile name)' : 'Facebook (профайл нэр)'}
+          value={facebook}
+          onChange={(e) => setFacebook(e.target.value)}
+          className="px-4 py-2 rounded-lg border border-black/30 dark:border-gray-400/30 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-400 dark:focus:ring-yellow-400 transition"
         />
         <textarea
           placeholder={isEnglish ? 'Message' : 'Мессеж'}

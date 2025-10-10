@@ -1,7 +1,7 @@
 'use client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Code, Palette, Lightbulb, User, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Code, Palette, Lightbulb, User, Zap, Instagram, Facebook, Phone } from 'lucide-react';
 import { useLanguageContext } from '../languageContext';
 import { useThemeContext } from '../themeContext/page';
 
@@ -84,22 +84,41 @@ const slidesData = [
     skillsEn: ["Front-end", "Animation", "Performance optimization", "SEO"],
     skillsMn: ["Front-end", "Animation", "Гүйцэтгэл сайжруулалт", "SEO"]
   },
+  {
+    titleEn: "Get in Touch",
+    titleMn: "Холбоо барих",
+    subtitleEn: "Contact Information",
+    subtitleMn: "Холбоо барих мэдээлэл",
+    contentEn: "Feel free to reach out through any of these platforms. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
+    contentMn: "Эдгээр платформуудын аль нэгээр надтай холбогдох боломжтой. Би шинэ төсөл, бүтээлч санаа эсвэл таны алсын хараанд хамтрах боломжийн талаар ярилцахад үргэлж нээлттэй байдаг.",
+    image: "https://images.unsplash.com/photo-1516387938699-a93567ec168e?q=80&w=2000",
+    icon: Phone,
+    color: "from-cyan-600 to-blue-600",
+    skillsEn: [],
+    skillsMn: [],
+    contacts: [
+      { icon: Instagram, label: "@Eto_cap", link: "https://www.instagram.com/eto_cap/" },
+      { icon: Facebook, label: "toogii togoldor", link: "https://www.facebook.com/toogii.togoldor.92775/about" },
+      { icon: Phone, label: "+976 99596941", link: "tel:+97699596941" }
+    ]
+  },
 ];
 
 export default function AboutSlider() {
   const { isEnglish } = useLanguageContext();
   const { theme } = useThemeContext();
   const [current, setCurrent] = useState(0);
+  const isDark = theme === 'dark';
 
- 
-  const slides = slidesData.map(slide => ({
-    title: isEnglish ? slide.titleEn : slide.titleMn,
-    subtitle: isEnglish ? slide.subtitleEn : slide.subtitleMn,
-    content: isEnglish ? slide.contentEn : slide.contentMn,
-    skills: isEnglish ? slide.skillsEn : slide.skillsMn,
-    image: slide.image,
-    icon: slide.icon,
-    color: slide.color
+  const slides = slidesData.map(s => ({
+    title: isEnglish ? s.titleEn : s.titleMn,
+    subtitle: isEnglish ? s.subtitleEn : s.subtitleMn,
+    content: isEnglish ? s.contentEn : s.contentMn,
+    skills: isEnglish ? s.skillsEn : s.skillsMn,
+    image: s.image,
+    icon: s.icon,
+    color: s.color,
+    contacts: s.contacts || []
   }));
 
   const nextSlide = () => setCurrent(current === slides.length - 1 ? 0 : current + 1);
@@ -108,14 +127,16 @@ export default function AboutSlider() {
   const slide = slides[current];
   const IconComponent = slide.icon;
 
+  const bgBlob = (rotate: number, pos: string, size: string, color: string, duration: number) => (
+    <motion.div animate={{ rotate, y: rotate > 0 ? [0, 30, 0] : [0, -20, 0], x: rotate < 0 ? [0, 30, 0] : undefined }} transition={{ rotate: { duration, repeat: Infinity, ease: "linear" }, y: { duration: duration / 3, repeat: Infinity }, x: { duration: duration / 3.5, repeat: Infinity } }} className={`absolute ${pos} ${size} rounded-full mix-blend-multiply filter blur-3xl ${isDark ? color + '/20' : color.replace('500', '200') + ' opacity-40'}`} />
+  );
+
   return (
-    <div className={`relative w-full min-h-screen flex items-center justify-center overflow-hidden transition-colors duration-300 ${theme === 'dark' ? 'bg-gray-900' : 'bg-white'}`}>
-      
-     
+    <div className={`relative w-full min-h-screen flex items-center justify-center overflow-hidden transition-colors duration-300 ${isDark ? 'bg-gray-900' : 'bg-white'}`}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div animate={{ rotate: 360, y: [0, 30, 0] }} transition={{ rotate: { duration: 20, repeat: Infinity, ease: "linear" }, y: { duration: 6, repeat: Infinity } }} className={`absolute -top-40 -right-40 w-80 h-80 rounded-full mix-blend-multiply filter blur-3xl ${theme === 'dark' ? 'bg-purple-500/20' : 'bg-purple-200 opacity-40'}`} />
-        <motion.div animate={{ rotate: -360, x: [0, 30, 0] }} transition={{ rotate: { duration: 25, repeat: Infinity, ease: "linear" }, x: { duration: 7, repeat: Infinity } }} className={`absolute -bottom-40 -left-40 w-80 h-80 rounded-full mix-blend-multiply filter blur-3xl ${theme === 'dark' ? 'bg-blue-500/20' : 'bg-blue-200 opacity-40'}`} />
-        <motion.div animate={{ rotate: 180, y: [0, -20, 0] }} transition={{ rotate: { duration: 30, repeat: Infinity, ease: "linear" }, y: { duration: 8, repeat: Infinity } }} className={`absolute top-1/2 right-1/4 w-60 h-60 rounded-full mix-blend-multiply filter blur-3xl ${theme === 'dark' ? 'bg-pink-500/20' : 'bg-pink-200 opacity-30'}`} />
+        {bgBlob(360, '-top-40 -right-40', 'w-80 h-80', 'bg-purple-500', 20)}
+        {bgBlob(-360, '-bottom-40 -left-40', 'w-80 h-80', 'bg-blue-500', 25)}
+        {bgBlob(180, 'top-1/2 right-1/4', 'w-60 h-60', 'bg-pink-500', 30)}
       </div>
 
      
@@ -136,17 +157,17 @@ export default function AboutSlider() {
 
            
             <motion.div className="space-y-4 md:space-y-6 lg:space-y-8" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.5 }} className="inline-block">
-                <span className={`text-xs sm:text-sm font-bold uppercase tracking-widest bg-gradient-to-r ${slide.color} bg-clip-text text-transparent`}>
+              {slide.subtitle && (
+                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3, duration: 0.5 }} className={`inline-block text-xs sm:text-sm font-bold uppercase tracking-widest bg-gradient-to-r ${slide.color} bg-clip-text text-transparent`}>
                   {slide.subtitle}
-                </span>
-              </motion.div>
+                </motion.span>
+              )}
 
-              <motion.h2 key={slide.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.6 }} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-gray-900 dark:text-white leading-tight">
+              <motion.h2 key={slide.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.6 }} className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight ${isDark ? 'text-white' : 'text-gray-900'}`}>
                 {slide.title}
               </motion.h2>
 
-              <motion.p key={slide.content} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6 }} className="text-base sm:text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed">
+              <motion.p key={slide.content} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6 }} className={`text-base sm:text-lg md:text-xl leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                 {slide.content}
               </motion.p>
 
@@ -156,6 +177,17 @@ export default function AboutSlider() {
                     <motion.div key={skill} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.7 + idx * 0.1, duration: 0.4 }} className={`px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-semibold bg-gradient-to-r ${slide.color} text-white shadow-lg hover:shadow-xl transition-shadow border border-white/20`}>
                       {skill}
                     </motion.div>
+                  ))}
+                </motion.div>
+              )}
+
+              {slide.contacts.length > 0 && (
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6 }} className="flex flex-col gap-3 md:gap-4 pt-2 md:pt-4">
+                  {slide.contacts.map((contact, idx) => (
+                    <motion.a key={idx} href={contact.link} target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7 + idx * 0.1, duration: 0.4 }} whileHover={{ scale: 1.05, x: 10 }} className={`flex items-center gap-3 md:gap-4 px-4 py-3 md:px-6 md:py-4 rounded-xl bg-gradient-to-r ${slide.color} text-white shadow-lg hover:shadow-2xl transition-all border border-white/20 group`}>
+                      <contact.icon className="w-5 h-5 md:w-6 md:h-6 group-hover:rotate-12 transition-transform" />
+                      <span className="text-sm md:text-lg font-semibold">{contact.label}</span>
+                    </motion.a>
                   ))}
                 </motion.div>
               )}
@@ -172,8 +204,8 @@ export default function AboutSlider() {
           </motion.button>
 
           <div className="flex gap-2 md:gap-4 justify-center flex-1 mx-4 md:mx-8">
-            {slides.map((_, index) => (
-              <motion.button key={index} whileHover={{ scale: 1.4 }} whileTap={{ scale: 0.9 }} onClick={() => setCurrent(index)} className={`rounded-full transition-all ${index === current ? 'bg-gradient-to-r from-purple-600 to-pink-600 w-8 md:w-10 h-3 md:h-4 shadow-lg' : 'bg-gray-600 hover:bg-gray-500 w-3 md:w-4 h-3 md:h-4'}`} />
+            {slides.map((_, i) => (
+              <motion.button key={i} whileHover={{ scale: 1.4 }} whileTap={{ scale: 0.9 }} onClick={() => setCurrent(i)} className={`rounded-full transition-all ${i === current ? 'bg-gradient-to-r from-purple-600 to-pink-600 w-8 md:w-10 h-3 md:h-4 shadow-lg' : 'bg-gray-600 hover:bg-gray-500 w-3 md:w-4 h-3 md:h-4'}`} />
             ))}
           </div>
 
@@ -182,9 +214,8 @@ export default function AboutSlider() {
           </motion.button>
         </div>
 
-       
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="text-center mt-6 md:mt-12 text-gray-600 dark:text-gray-400">
-          <span className="text-sm md:text-base font-semibold">{String(current + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className={`text-center mt-6 md:mt-12 text-sm md:text-base font-semibold ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+          {String(current + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
         </motion.div>
       </div>
     </div>
