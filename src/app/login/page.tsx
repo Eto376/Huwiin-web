@@ -32,12 +32,12 @@ export default function Login() {
       left: Math.random() * 130
     }));
     setPositions(newPositions);
-  }, []);
+  }, [floatingWords]);
 
-  const handleLogin = (e:any) => {
+  const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const users = JSON.parse(localStorage.getItem("users") || "[]");
-    const user = users.find((u:any) => u.email === email && u.pass === password);
+    const user = users.find((u: { email: string; pass: string }) => u.email === email && u.pass === password);
     if(!user) return setError(isEnglish ? "Invalid email or password" : "Имэйл эсвэл нууц үг буруу байна");
     localStorage.setItem("currentUser", JSON.stringify(user));
     router.push("/dashboard");

@@ -33,9 +33,9 @@ export default function Signup() {
       left: Math.random() * 130
     }));
     setPositions(newPositions);
-  }, []);
+  }, [floatingWords]);
 
-  const handleSignup = (e: any) => {
+  const handleSignup = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
 
@@ -43,7 +43,7 @@ export default function Signup() {
     if (password !== confirm) return setError(isEnglish ? "Passwords do not match" : "Нууц үг таарахгүй байна");
 
     const users = JSON.parse(localStorage.getItem("users") || "[]");
-    if (users.find((u: any) => u.email === email)) {
+    if (users.find((u: { email: string; pass: string }) => u.email === email)) {
       return setError(isEnglish ? "Email already registered" : "Имэйл бүртгэгдсэн байна");
     }
 

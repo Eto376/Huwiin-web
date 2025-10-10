@@ -57,7 +57,7 @@ export default function FooterAnimatedText() {
       setCurrentText((prev) => (prev + 1) % texts.length);
     }, 5000); 
     return () => clearInterval(interval);
-  }, []);
+  }, [texts.length]);
 
   return (
     <motion.footer

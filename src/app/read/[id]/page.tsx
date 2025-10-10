@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { ChevronLeft, ChevronRight, BookOpen, Home, Settings, Moon, Sun, Bookmark, Menu, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, BookOpen, Home, Moon, Sun, Bookmark, Menu, X } from 'lucide-react';
 import { useLanguageContext } from '../../languageContext';
 import { useThemeContext } from '../../themeContext/page';
 
